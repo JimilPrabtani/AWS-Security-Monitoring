@@ -6,7 +6,9 @@
 
 **Author:** Jimil Prabtani  
 **Email:** jimilprabtani0816@gmail.com
-
+---
+<img src="./assets/architecture-complete.png" alt="architecture" align="center" />
+---
 ---
 
 ![Image](http://nextwork.ai/affectionate_green_mysterious_penguin/uploads/aws-security-monitoring_reghtjy)
@@ -27,15 +29,23 @@ This project took me approximately 90 minutes. The most challenging part was to 
 
 ---
 
+<img src="./assets/architecture-1.png" alt="architecture" align="center" />
+
+
 ## Create a Secret
 
 Secrets Manager is like a secure key vault where we can use to store store sensitive credentials, API keys, and passwords. Because we dont want to use them directly in the code or store them in the S3 bucket otherwise we would get into big trouble. 😵‍💫
 
 To set up for my project, I created a secret called tmdbkey, that contains the fake api key of the movie database.
 
-![Image](http://nextwork.ai/affectionate_green_mysterious_penguin/uploads/aws-security-monitoring_o5p6q7r8)
+---
+<img src="./assets/architecture-2.png" alt="architecture" align="center" />
 
 ---
+
+![Image](http://nextwork.ai/affectionate_green_mysterious_penguin/uploads/aws-security-monitoring_o5p6q7r8)
+
+
 
 ## Set Up CloudTrail
 
@@ -58,8 +68,12 @@ aws secretsmanager get-secret-value --secret-id "YOUR_SECRET_NAME" --region YOUR
 
 To analyze my CloudTrail events, I visited the CloudTrail dashboard and in their I went to Event History and filter out the history by looking up secretsmanager.amazonaws.com in Event sources in look up attribute. I found there are multiple logs for the secret that I have created This tells me their is someone who has been messing around with the secret in this case its me! 
 
-![Image](http://nextwork.ai/affectionate_green_mysterious_penguin/uploads/aws-security-monitoring_s8t9u0v1)
+---
+<img src="./assets/architecture-4.png" alt="architecture" align="center" />
 
+---
+
+![Image](http://nextwork.ai/affectionate_green_mysterious_penguin/uploads/aws-security-monitoring_s8t9u0v1)
 ---
 
 ## CloudWatch Metrics
@@ -71,9 +85,10 @@ CloudTrail's Event History is useful for to track the access and uses of the res
 A CloudWatch metric is... When setting up a metric, the metric value 1 represents that someone has accessed the secret. Default value 0 is used when we want to create a baseline that do not create any logs if no one has access the secret.
 
 ![Image](http://nextwork.ai/affectionate_green_mysterious_penguin/uploads/aws-security-monitoring_a9b0c1d2)
+---
+<img src="./assets/screenshot-73.png" alt="architecture" align="center" />
 
 ---
-
 ## CloudWatch Alarm
 
 A CloudWatch alarm is an alert that notifies the admin that something wrong has happned. I set my CloudWatch alarm threshold to >=, so the alarm will trigger when when someone will access the key once or more than once. 
@@ -104,8 +119,3 @@ To validate the SMS subscription is confirmed and I'm reciving emails. I checked
 
 ---
 
-## Comparing CloudWatch with CloudTrail Notifications
-
----
-
----
