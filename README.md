@@ -8,12 +8,13 @@
 **Email:** jimilprabtani0816@gmail.com
 ---
 <img src="./assets/architecture-complete.png" alt="architecture" align="center" />
+
 ---
----
+
 
 ![Image](http://nextwork.ai/affectionate_green_mysterious_penguin/uploads/aws-security-monitoring_reghtjy)
 
----
+
 
 ## Introducing Today's Project!
 
